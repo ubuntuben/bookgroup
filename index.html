@@ -122,7 +122,7 @@
     padding: 1.75rem 2.5rem;
     margin-bottom: 2.5rem;
     display: grid;
-    grid-template-columns: 1fr auto;
+
     gap: 1.5rem;
     align-items: center;
     box-shadow: 0 4px 30px rgba(165,28,48,0.3), inset 0 1px 0 rgba(255,255,255,0.08);
@@ -558,19 +558,6 @@
         ⬤&nbsp; Join Zoom Meeting
       </a>
     </div>
-    <div>
-      <div style="font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold-light);opacity:0.7;margin-bottom:0.75rem;">Time Zone Converter</div>
-      <div class="meeting-times-grid">
-        <div class="tz-box"><span class="tz-name">Eastern</span><span class="tz-time" id="tz-et">5:00 PM</span></div>
-        <div class="tz-box"><span class="tz-name">Central</span><span class="tz-time" id="tz-ct">4:00 PM</span></div>
-        <div class="tz-box"><span class="tz-name">Pacific</span><span class="tz-time" id="tz-pt">2:00 PM</span></div>
-        <div class="tz-box"><span class="tz-name">London</span><span class="tz-time" id="tz-uk">10:00 PM</span></div>
-        <div class="tz-box"><span class="tz-name">Paris</span><span class="tz-time" id="tz-eu">11:00 PM</span></div>
-        <div class="tz-box"><span class="tz-name">Mumbai</span><span class="tz-time" id="tz-in">2:30 AM+</span></div>
-        <div class="tz-box"><span class="tz-name">Tokyo</span><span class="tz-time" id="tz-jp">7:00 AM+</span></div>
-        <div class="tz-box"><span class="tz-name">Sydney</span><span class="tz-time" id="tz-au">8:00 AM+</span></div>
-      </div>
-    </div>
   </div>
 
   <!-- CURRENT READING -->
@@ -903,46 +890,8 @@ function updateCountdown() {
   document.getElementById('cd-secs').textContent = String(secs).padStart(2,'0');
 }
 
-// LIVE TIMEZONES
-function updateTimezones() {
-  // Meeting is every other Tuesday at 17:00 ET
-  // Show current times as offsets from ET
-  const meetingET = new Date('2026-03-17T21:00:00Z'); // 5pm ET = 21:00 UTC (EDT)
-
-  function fmt(d) {
-    const h = d.getUTCHours();
-    const m = d.getUTCMinutes();
-    const ampm = h >= 12 ? 'PM' : 'AM';
-    const h12 = ((h % 12) || 12);
-    return `${h12}:${String(m).padStart(2,'0')} ${ampm}`;
-  }
-
-  const offsets = {
-    'tz-et': 0, // EDT UTC-4 → 21 UTC
-    'tz-ct': -1, // CDT UTC-5 → 4pm
-    'tz-pt': -3, // PDT UTC-7 → 2pm
-    'tz-uk': 1,  // BST UTC+1 → 10pm
-    'tz-eu': 2,  // CEST UTC+2 → 11pm
-    'tz-in': 5.5, // IST UTC+5:30
-    'tz-jp': 9,  // JST UTC+9
-    'tz-au': 11  // AEDT UTC+11
-  };
-
-  for (const [id, offset] of Object.entries(offsets)) {
-    const d = new Date(meetingET.getTime() + offset * 3600000);
-    const display = fmt(d);
-    // Add +1 day indicator if needed
-    const dayDiff = d.getUTCDate() - meetingET.getUTCDate();
-    const el = document.getElementById(id);
-    if (el) {
-      el.textContent = display + (dayDiff !== 0 ? (dayDiff > 0 ? ' +1' : ' -1') : '');
-    }
-  }
-}
-
 renderBooks();
 updateCountdown();
-updateTimezones();
 setInterval(updateCountdown, 1000);
 </script>
 </body>
