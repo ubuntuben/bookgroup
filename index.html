@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harvard Buddhist Philosophy Book Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cinzel:wght@400;500&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --crimson: #A51C30;
+    --crimson-deep: #7a1422;
+    --gold: #C9A84C;
+    --gold-light: #e8c97a;
+    --ink: #1a1208;
+    --parchment: #f5efe2;
+    --parchment-dark: #ede2cb;
+    --stone: #8a7d6b;
+    --fog: #d9cfc0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--ink);
+    color: var(--parchment);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Mandala background pattern */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120vmax;
+    height: 120vmax;
+    background: radial-gradient(circle at center,
+      rgba(201,168,76,0.04) 0%,
+      transparent 30%,
+      rgba(165,28,48,0.03) 50%,
+      transparent 70%,
+      rgba(201,168,76,0.02) 85%,
+      transparent 100%
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page-wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem 4rem;
+  }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    padding: 3.5rem 0 2.5rem;
+    border-bottom: 1px solid rgba(201,168,76,0.25);
+    margin-bottom: 2.5rem;
+    position: relative;
+  }
+
+  .dharma-wheel {
+    font-size: 2rem;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 1rem;
+    animation: slowspin 40s linear infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes slowspin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .org-name {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    opacity: 0.9;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--parchment);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.02em;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .subtitle {
+    font-size: 1.05rem;
+    color: var(--stone);
+    font-style: italic;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+  }
+
+  /* NEXT MEETING BANNER */
+  .meeting-banner {
+    background: linear-gradient(135deg, var(--crimson-deep), var(--crimson));
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 4px;
+    padding: 1.75rem 2.5rem;
+    margin-bottom: 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1.5rem;
+    align-items: center;
+    box-shadow: 0 4px 30px rgba(165,28,48,0.3), inset 0 1px 0 rgba(255,255,255,0.08);
+  }
+
+  .meeting-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    opacity: 0.8;
+    margin-bottom: 0.4rem;
+  }
+
+  .meeting-date {
+    font-size: 1.7rem;
+    font-weight: 500;
+    color: #fff;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.2rem;
+  }
+
+  .meeting-time {
+    font-size: 0.95rem;
+    color: rgba(245,239,226,0.7);
+    font-style: italic;
+  }
+
+  .meeting-times-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+    font-size: 0.82rem;
+  }
+
+  .tz-box {
+    text-align: center;
+    background: rgba(0,0,0,0.2);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 3px;
+    padding: 0.5rem 0.6rem;
+  }
+
+  .tz-name {
+    color: var(--gold-light);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.8;
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  .tz-time {
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .zoom-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    padding: 0.65rem 1.4rem;
+    border-radius: 3px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.25s;
+    cursor: pointer;
+    margin-top: 0.75rem;
+  }
+
+  .zoom-btn:hover {
+    background: var(--gold);
+    color: var(--ink);
+  }
+
+  /* CURRENT READING */
+  .current-text {
+    background: linear-gradient(135deg, rgba(26,18,8,0.9), rgba(40,28,12,0.95));
+    border: 1px solid rgba(201,168,76,0.2);
+    border-left: 3px solid var(--gold);
+    border-radius: 4px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .current-badge {
+    background: var(--gold);
+    color: var(--ink);
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+    border-radius: 2px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .current-text-info strong {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--parchment);
+    margin-bottom: 0.2rem;
+  }
+
+  .current-text-info span {
+    font-size: 0.9rem;
+    color: var(--stone);
+    font-style: italic;
+  }
+
+  /* SECTION HEADER */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-header h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, rgba(201,168,76,0.3), transparent);
+  }
+
+  /* FILTERS */
+  .filters {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.75rem;
+  }
+
+  .filter-btn {
+    background: transparent;
+    border: 1px solid rgba(201,168,76,0.2);
+    color: var(--stone);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+  }
+
+  .filter-btn:hover,
+  .filter-btn.active {
+    background: rgba(201,168,76,0.1);
+    border-color: var(--gold);
+    color: var(--gold-light);
+  }
+
+  /* BOOK CARDS */
+  .books-grid {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .book-card {
+    background: linear-gradient(135deg, rgba(26,18,8,0.85), rgba(35,24,10,0.9));
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 4px;
+    padding: 1.5rem 1.75rem;
+    transition: all 0.3s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .book-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--gold);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .book-card:hover {
+    border-color: rgba(201,168,76,0.3);
+    transform: translateX(3px);
+  }
+
+  .book-card:hover::before {
+    opacity: 1;
+  }
+
+  .book-card.strikethrough {
+    opacity: 0.45;
+  }
+
+  .book-card.strikethrough .book-title {
+    text-decoration: line-through;
+    text-decoration-color: rgba(201,168,76,0.4);
+  }
+
+  .book-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .book-title {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--parchment);
+    line-height: 1.3;
+    flex: 1;
+  }
+
+  .book-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .book-author {
+    font-size: 0.85rem;
+    color: var(--stone);
+    font-style: italic;
+    margin-bottom: 0.8rem;
+  }
+
+  .book-meta {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.9rem;
+  }
+
+  .meta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.75rem;
+    color: var(--fog);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    letter-spacing: 0.03em;
+  }
+
+  .meta-pill .dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0.6;
+    flex-shrink: 0;
+  }
+
+  .stars {
+    display: inline-flex;
+    gap: 1px;
+  }
+
+  .star {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .star.filled { background: var(--gold); }
+  .star.empty { background: rgba(201,168,76,0.2); }
+
+  .book-summary {
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: rgba(245,239,226,0.6);
+    font-weight: 300;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+
+  .book-card.expanded .book-summary {
+    max-height: 400px;
+  }
+
+  .book-suggested {
+    font-size: 0.8rem;
+    color: var(--gold);
+    font-style: italic;
+    margin-top: 0.6rem;
+    opacity: 0.8;
+  }
+
+  .expand-icon {
+    color: var(--gold);
+    opacity: 0.5;
+    font-size: 1.2rem;
+    transition: transform 0.3s;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .book-card.expanded .expand-icon {
+    transform: rotate(180deg);
+    opacity: 0.8;
+  }
+
+  .hollis-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.75rem;
+    font-size: 0.75rem;
+    color: var(--gold);
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+    padding-bottom: 1px;
+  }
+
+  .hollis-link:hover { opacity: 1; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 3rem 0 1rem;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    margin-top: 3rem;
+  }
+
+  footer p {
+    font-size: 0.8rem;
+    color: var(--stone);
+    font-style: italic;
+    opacity: 0.6;
+    letter-spacing: 0.05em;
+  }
+
+  /* Countdown */
+  .countdown {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-top: 0.75rem;
+  }
+
+  .countdown-unit {
+    text-align: center;
+  }
+
+  .countdown-num {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--gold-light);
+    display: block;
+    line-height: 1;
+  }
+
+  .countdown-label {
+    font-size: 0.6rem;
+    color: var(--stone);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+
+  .countdown-sep {
+    font-size: 1.5rem;
+    color: rgba(201,168,76,0.3);
+    align-self: flex-start;
+    padding-top: 0.1rem;
+  }
+
+  @media (max-width: 680px) {
+    .meeting-banner {
+      grid-template-columns: 1fr;
+    }
+    .meeting-times-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .book-header {
+      flex-direction: column;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- HEADER -->
+  <header>
+    <span class="dharma-wheel">☸</span>
+    <div class="org-name">Harvard University · Cambridge, MA</div>
+    <h1>Buddhist Philosophy<br><em>Book Group</em></h1>
+    <p class="subtitle">Biweekly Readings in Indian & Tibetan Buddhist Thought</p>
+  </header>
+
+  <!-- NEXT MEETING BANNER -->
+  <div class="meeting-banner">
+    <div>
+      <div class="meeting-label">Next Meeting</div>
+      <div class="meeting-date">Tuesday, March 17, 2026</div>
+      <div class="meeting-time">Every other Tuesday · 5:00 PM Eastern</div>
+      <div class="countdown" id="countdown">
+        <div class="countdown-unit"><span class="countdown-num" id="cd-days">—</span><span class="countdown-label">Days</span></div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-unit"><span class="countdown-num" id="cd-hours">—</span><span class="countdown-label">Hrs</span></div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-unit"><span class="countdown-num" id="cd-mins">—</span><span class="countdown-label">Min</span></div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-unit"><span class="countdown-num" id="cd-secs">—</span><span class="countdown-label">Sec</span></div>
+      </div>
+      <a class="zoom-btn" href="https://harvard.zoom.us/j/91561762728?pwd=932PIlhjtEQspaPoaHIeRxUPy8O9MW.1" target="_blank">
+        ⬤&nbsp; Join Zoom Meeting
+      </a>
+    </div>
+    <div>
+      <div style="font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold-light);opacity:0.7;margin-bottom:0.75rem;">Time Zone Converter</div>
+      <div class="meeting-times-grid">
+        <div class="tz-box"><span class="tz-name">Eastern</span><span class="tz-time" id="tz-et">5:00 PM</span></div>
+        <div class="tz-box"><span class="tz-name">Central</span><span class="tz-time" id="tz-ct">4:00 PM</span></div>
+        <div class="tz-box"><span class="tz-name">Pacific</span><span class="tz-time" id="tz-pt">2:00 PM</span></div>
+        <div class="tz-box"><span class="tz-name">London</span><span class="tz-time" id="tz-uk">10:00 PM</span></div>
+        <div class="tz-box"><span class="tz-name">Paris</span><span class="tz-time" id="tz-eu">11:00 PM</span></div>
+        <div class="tz-box"><span class="tz-name">Mumbai</span><span class="tz-time" id="tz-in">2:30 AM+</span></div>
+        <div class="tz-box"><span class="tz-name">Tokyo</span><span class="tz-time" id="tz-jp">7:00 AM+</span></div>
+        <div class="tz-box"><span class="tz-name">Sydney</span><span class="tz-time" id="tz-au">8:00 AM+</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CURRENT READING -->
+  <div class="current-text">
+    <span class="current-badge">📖 Currently Reading</span>
+    <div class="current-text-info">
+      <strong>Four Illusions: Candrakīrti's Advice for Travelers on the Bodhisattva Path</strong>
+      <span>Karen Lang, 2003 · Lang's Introduction (historical context) · Reading weeks ~8</span>
+    </div>
+  </div>
+
+  <!-- READING LIST -->
+  <div class="section-header">
+    <h2>Reading Suggestions</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterBooks('all', this)">All Texts</button>
+    <button class="filter-btn" onclick="filterBooks('active', this)">Active List</button>
+    <button class="filter-btn" onclick="filterBooks('high-pertinence', this)">High Pertinence (5★)</button>
+    <button class="filter-btn" onclick="filterBooks('accessible', this)">Accessible (≤3 difficulty)</button>
+    <button class="filter-btn" onclick="filterBooks('strikethrough', this)">Deferred</button>
+  </div>
+
+  <div class="books-grid" id="books-grid">
+    <!-- Rendered by JS -->
+  </div>
+
+  <footer>
+    <p>☸ &nbsp; Harvard Buddhist Philosophy Book Group &nbsp; · &nbsp; Meets every other Tuesday, 5 PM ET &nbsp; ☸</p>
+  </footer>
+
+</div>
+
+<script>
+const books = [
+  {
+    title: "Four Illusions: Candrakīrti's Advice",
+    fullTitle: "Four Illusions: Candrakīrti's Advice for Travelers on the Bodhisattva Path",
+    author: "Karen Lang, 2003",
+    pertinence: 4,
+    difficulty: 3,
+    weeks: "~8",
+    suggested: "Lang's Introduction (historical context)",
+    summary: "Presents Candrakīrti's commentary on the \"four illusions\" that keep beings in saṃsāra—mistaking the impermanent as permanent, and so forth. Provides the first English translation of this 7th-century text, capturing Candrakīrti's clarity and humor. Lang's extensive introduction situates the work in Indian philosophy, touching on Candrakīrti's views in religion, psychology, and politics. Connects philosophical insight with practical \"view\" training for bodhisattvas.",
+    topics: ["Madhyamaka", "Practice"],
+    hollis: "https://hollis.harvard.edu/permalink/f/1mdq5o5/TN_cdi_proquest_ebookcentral_EBC3052275",
+    current: true,
+    strikethrough: false
+  },
+  {
+    title: "Guide to the Bodhisattva's Way of Life",
+    fullTitle: "Guide to the Bodhisattva's Way of Life (Bodhicaryāvatāra)",
+    author: "Śāntideva, 8th c.",
+    pertinence: 5,
+    difficulty: 3,
+    weeks: "~8–10",
+    suggested: "Chapter 8 (Meditation) or 9 (Wisdom) if not whole",
+    summary: "A beloved verse treatise on the entire Mahāyāna path. Śāntideva's poem covers cultivating compassion, the six perfections (generosity, patience, etc.), and a famous insight into emptiness (Chapter 9). Widely regarded as a practical roadmap aligning with texts by Asaṅga and Candrakīrti. Multiple translations freely accessible online.",
+    topics: ["Mahayana Ethics", "Practice"],
+    note: "Three translations in PDF available from the group",
+    strikethrough: false
+  },
+  {
+    title: "To See the Buddha",
+    fullTitle: "To See the Buddha: A Philosopher's Quest for the Meaning of Emptiness",
+    author: "Malcolm David Eckel, 1992",
+    pertinence: 5,
+    difficulty: 4,
+    weeks: "~10",
+    suggested: "Chapter 6: 'Bhāviveka's Theory of the Buddha'",
+    summary: "Examines the 6th-century philosopher Bhāviveka and his quest to define emptiness and the Buddha. Bhāviveka argued that \"to see Emptiness is to see the Buddha,\" developing a systematic Madhyamaka response to rival views such as Yogācāra. Interweaves popular devotion, philosophical analysis, and artistic imagery to show how early Indian Buddhism expressed the yearning for the fullness of emptiness. Illuminates debates on the nature of reality and the Buddha's qualities underlying later Tibetan philosophy.",
+    topics: ["Madhyamaka vs. Yogācāra"],
+    hollis: "https://archive.org/details/toseebuddhaphilo0000ecke",
+    strikethrough: false
+  },
+  {
+    title: "Fundamental Wisdom of the Middle Way",
+    fullTitle: "Fundamental Wisdom of the Middle Way (Mūlamadhyamakakārikā)",
+    author: "Nāgārjuna, 2nd c.",
+    pertinence: 5,
+    difficulty: 5,
+    weeks: "~12 (with commentary)",
+    suggested: "Select chapters (e.g. on Causality or Nirvāṇa)",
+    summary: "Nāgārjuna's 27-chapter treatise: the foundational text of Madhyamaka philosophy. Through rigorous dialectic, it demonstrates the \"emptiness\" of all phenomena—meaning they lack any fixed essence, existing only in dependence. This radical \"Middle Way\" refutes both eternalism and nihilism. Core theoretical backbone for works by Candrakīrti, Bhāviveka, and others. Recommended with a reliable commentary by Jay Garfield or Siderits–Katsura.",
+    topics: ["Philosophical Foundation"],
+    strikethrough: false
+  },
+  {
+    title: "Thirty Verses (Triṃśikā)",
+    fullTitle: "\"Thirty Verses\" (Triṃśikā)",
+    author: "Vasubandhu, 4th c.",
+    pertinence: 5,
+    difficulty: 4,
+    weeks: "~2–4",
+    suggested: "Entire 30 verses with commentary",
+    summary: "A compact set of 30 ślokas forming the heart of Yogācāra (\"Mind-Only\") philosophy. Vasubandhu describes how our ālaya-vijñāna (storehouse consciousness) and mental constructions give rise to the illusion of self and object. Outlines the three transformations of consciousness and how enlightenment transforms these into wisdom. Central for understanding Yogācāra and later debates. English translations freely available online.",
+    topics: ["Yogācāra"],
+    strikethrough: false
+  },
+  {
+    title: "Mahāyānasamgraha",
+    fullTitle: "Mahāyānasamgraha",
+    author: "Asaṅga, 4th c. — trans. Lamotte or Powers/Lusthaus",
+    pertinence: 5,
+    difficulty: 5,
+    weeks: "10–12",
+    suggested: "Chapters 1–3 (the three natures and ālayavijñāna)",
+    summary: "Foundational Yogācāra text explaining the three natures (trisvabhāva)—imagined, dependent, and perfected—and storehouse consciousness (ālayavijñāna). Asaṅga outlines how delusion arises and how it is transformed through the path. Deeply influential in Tibetan and East Asian Buddhism. Powers' translation is readable; Lamotte's is more scholarly.",
+    topics: ["Yogācāra"],
+    strikethrough: false
+  },
+  {
+    title: "The Tibetan Yogas of Dream and Sleep",
+    fullTitle: "The Tibetan Yogas of Dream and Sleep",
+    author: "Tenzin Wangyal Rinpoche, 1998; rev. 2020",
+    pertinence: 5,
+    difficulty: 2,
+    weeks: "~6",
+    suggested: "Dream Yoga chapters (practices)",
+    summary: "A practical guide from the Bön tradition on using dream and deep sleep states for spiritual awakening. Dream Yoga teaches lucid dreaming as a training ground for recognizing the illusory nature of all phenomena. Sleep Yoga gives methods to remain aware during deep, dreamless sleep—an advanced practice paralleling highest Dzogchen meditations. Provides step-by-step exercises and contextualizes them in Dzogchen theory. Brings a meditation praxis perspective, complementing the academic texts.",
+    topics: ["Practice", "Dzogchen"],
+    hollis: "https://archive.org/details/tibetanyogasofdr00wang",
+    strikethrough: false
+  },
+  {
+    title: "Waking, Dreaming, Being",
+    fullTitle: "Waking, Dreaming, Being",
+    author: "Evan Thompson, 2015",
+    pertinence: 4,
+    difficulty: 3,
+    weeks: "~10–12",
+    suggested: "Chapters on Dreaming and Self; \"Pure Awareness\" (deep sleep)",
+    summary: "Cognitive scientist Evan Thompson explores how consciousness and the sense of self appear in different states—waking life, lucid dreams, deep dreamless sleep, and meditative absorption—comparing Buddhist and Indian philosophical understandings with modern neuroscience. Discusses dream yoga alongside REM sleep research, and examines the experience of \"pure awareness\" in deep sleep through the lens of Advaita and Dzogchen teachings. Adds a contemporary, comparative dimension to topics like dream yoga and mind-body questions.",
+    topics: ["Neuroscience", "Meditation", "Self"],
+    hollis: "https://id.lib.harvard.edu/alma/99153856719503941/catalog",
+    strikethrough: false
+  },
+  {
+    title: "Research of Richard J. Davidson",
+    fullTitle: "Research of Richard J. Davidson (e.g. Altered Traits, 2017)",
+    author: "Richard J. Davidson & Daniel Goleman",
+    pertinence: 4,
+    difficulty: 2,
+    weeks: "~6–8",
+    suggested: "Chapters on meditation & brain (stress or compassion)",
+    summary: "Davidson's works survey scientific findings on meditation's effects. Altered Traits reviews rigorous studies showing how sustained meditation changes the brain and behavior: ~30 hours of mindfulness training reduces stress reactivity in the amygdala, and short loving-kindness practice boosts compassionate responses. Distinguishes temporary meditative states from lasting traits developed over time. Bridges contemplative practice with modern neuroscience. Many of Davidson's papers are on PubMed.",
+    topics: ["Buddhism & Science"],
+    strikethrough: false
+  },
+  {
+    title: "The Illumination of False Forms",
+    fullTitle: "The Illumination of False Forms",
+    author: "Ratnākaraśānti — trans. Greg Seton",
+    pertinence: 4,
+    difficulty: 5,
+    weeks: "6–8",
+    suggested: "Commentary introduction or first half of text",
+    summary: "A key sūtra-based (non-anuttarayoga) tantric philosophical text from 11th-century Nalanda. Ratnākaraśānti blends Yogācāra and Madhyamaka insights to propose that apparent forms are illusory projections—false appearances—which tantric sādhanas illuminate and purify. Seton's translation is precise and rigorous, offering insight into the interface of tantra and logic.",
+    topics: ["Tantra", "Yogācāra", "Madhyamaka"],
+    hollis: "https://hollis.harvard.edu/permalink/f/1mdq5o5/TN_cdi_informaworld_taylorfrancisbooks_10_4324_9781351030908_51_version2",
+    strikethrough: false
+  },
+  // DEFERRED / STRIKETHROUGH TEXTS
+  {
+    title: "On Being Mindless",
+    fullTitle: "On Being Mindless: Buddhist Meditation and the Mind-Body Problem",
+    author: "Paul Griffiths, 1986",
+    pertinence: 4,
+    difficulty: 4,
+    weeks: "~10",
+    suggested: "Introduction (on nirodha samāpatti)",
+    summary: "Explores the Buddhist doctrine of the attainment of cessation, a meditative state where all mental activity stops. Griffiths translates and analyzes Indian Abhidharma debates on whether a practitioner in this state is literally \"mindless.\" Shows how this led Buddhists to articulate mind-body relations. High pertinence for understanding Buddhist views of meditation's extremes.",
+    topics: ["Buddhist Philosophy", "Meditation"],
+    strikethrough: true
+  },
+  {
+    title: "On Being Buddha",
+    fullTitle: "On Being Buddha",
+    author: "Paul Griffiths, 1994",
+    pertinence: 5,
+    difficulty: 4,
+    weeks: "~12",
+    suggested: "Chapter 6: \"Buddha in Eternity,\" or Conclusion",
+    summary: "A philosophical inquiry into what it means to be a Buddha. Surveys Indian doctrines on the Buddha's omniscience, powers, longevity, and \"bodies.\" Buddhist thinkers, assuming the Buddha to be \"maximally perfect,\" encountered dilemmas similar to those in Western theism. Systematic and source-based, yet written to be accessible.",
+    topics: ["Core Doctrinal Interest", "Buddhahood"],
+    strikethrough: true
+  },
+  {
+    title: "Bodhisattvabhūmi",
+    fullTitle: "Bodhisattvabhūmi (Bodhisattva Path to Unsurpassed Enlightenment)",
+    author: "Asaṅga, 4th c. — trans. Engle, 2016",
+    pertinence: 5,
+    difficulty: 5,
+    weeks: "~20–30 (whole); ~8–10 (key chapters)",
+    suggested: "\"Generating the Enlightened Mind\" or Wisdom chapter",
+    summary: "Asaṅga's Bodhisattva Stage is a step-by-step manual for aspiring bodhisattvas, covering the generation of bodhicitta, the pāramitās (perfections), vows, and stages of spiritual attainment. Compiles teachings from across Mahāyāna sūtras into a single guide and has been hugely influential in Tibet. Very high pertinence for understanding Mahāyāna training.",
+    topics: ["Mahayana", "Practice"],
+    hollis: "https://ebookcentral-proquest-com.ezp-prod1.hul.harvard.edu/lib/harvard-ebooks/detail.action?docID=6052495",
+    strikethrough: true
+  },
+  {
+    title: "The Inner Kālacakratantra",
+    fullTitle: "The Inner Kālacakratantra: A Buddhist Tantric View of the Individual",
+    author: "Vesna A. Wallace, 2001",
+    pertinence: 3,
+    difficulty: 5,
+    weeks: "~12",
+    suggested: "Introduction; \"Cosmic Body\" chapter",
+    summary: "An in-depth scholarly analysis of the Kālacakra Tantra, focusing on how this late tantric system views the individual in cosmic terms. Wallace covers the sixfold yoga, syncretic links to Indian sciences, and the \"cosmic,\" \"social,\" \"gnostic,\" and \"transformative\" bodies that constitute a person. High pertinence for those interested in advanced tantric theory; otherwise niche.",
+    topics: ["Vajrayāna", "Tantra"],
+    hollis: "https://hollis.harvard.edu/permalink/f/1lqd3jo/01HVD_ALMA512228518080003941",
+    strikethrough: true
+  },
+  {
+    title: "Life of the Buddha (Buddhacharita)",
+    fullTitle: "Life of the Buddha (Aśvaghoṣa's Buddhacharita)",
+    author: "Aśvaghoṣa, 1st–2nd c. CE — Clay Sanskrit Library trans.",
+    pertinence: 4,
+    difficulty: 3,
+    weeks: "~8–10",
+    suggested: "\"The Departure\" (Canto 5) or key cantos",
+    summary: "Epic Sanskrit poem on Buddha's life. Narrates Siddhārtha's journey from palace life to awakening, highlighting scenes like the \"Four Sights\" and the temptations in the palace. Aśvaghoṣa's ornate kāvya style instructs as much as it entertains, illustrating impermanence and renunciation. Gives a literary, inspirational account of Buddha's path.",
+    topics: ["Mahāyāna Literature"],
+    strikethrough: true
+  },
+  {
+    title: "Once the Buddha Was a Monkey",
+    fullTitle: "Once the Buddha Was a Monkey (Ārya Śūra's Jātakamālā)",
+    author: "Trans. Khoroche",
+    pertinence: 3,
+    difficulty: 2,
+    weeks: "~4–6",
+    suggested: "A few representative Jātaka tales",
+    summary: "A collection of Jātaka tales (stories of the Buddha's past lives) told with vivid imagery and moral insight. The title story narrates the Buddha's past life as a self-sacrificing monkey king. Imparts Buddhist values in an engaging folklore style. Offers cultural and ethical background through storytelling.",
+    topics: ["Buddhist Stories"],
+    strikethrough: true
+  },
+  {
+    title: "Writings of Greg Seton on Tantra",
+    fullTitle: "Writings of Greg Seton on Tantra (e.g. Ratnākaraśānti's works)",
+    author: "Greg Seton (Dartmouth)",
+    pertinence: 2,
+    difficulty: 5,
+    weeks: "~4 (for an article)",
+    suggested: "Intro or paper on tantric practice",
+    summary: "Greg Seton specializes in 11th-century Indian Tantra, notably the thought of Ratnākaraśānti. His work illuminates how tantric sādhanas were understood philosophically. Treasury of Lives biography of Ratnākaraśānti gives context to tantric debates. Some translations (e.g. for the 84000 project) and conference talks are accessible.",
+    topics: ["Specialized Tantra"],
+    strikethrough: true
+  }
+];
+
+function renderStars(n, max = 5) {
+  return Array.from({length: max}, (_, i) => 
+    `<span class="star ${i < n ? 'filled' : 'empty'}"></span>`
+  ).join('');
+}
+
+let currentFilter = 'all';
+
+function filterBooks(filter, btn) {
+  currentFilter = filter;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderBooks();
+}
+
+function renderBooks() {
+  const grid = document.getElementById('books-grid');
+  let filtered = books;
+  if (currentFilter === 'active') filtered = books.filter(b => !b.strikethrough);
+  else if (currentFilter === 'high-pertinence') filtered = books.filter(b => b.pertinence === 5);
+  else if (currentFilter === 'accessible') filtered = books.filter(b => b.difficulty <= 3);
+  else if (currentFilter === 'strikethrough') filtered = books.filter(b => b.strikethrough);
+
+  grid.innerHTML = filtered.map((b, i) => `
+    <div class="book-card ${b.strikethrough ? 'strikethrough' : ''} ${b.current ? 'current-card' : ''}" onclick="toggleExpand(this)">
+      <div class="book-header">
+        <div>
+          <div class="book-title">${b.title}${b.current ? ' <span style="color:var(--gold);font-size:0.8rem;font-style:italic;font-weight:400"> · current</span>' : ''}</div>
+          <div class="book-author">${b.author}</div>
+          <div class="book-meta">
+            <span class="meta-pill"><span class="dot"></span>Pertinence&nbsp;<span class="stars">${renderStars(b.pertinence)}</span></span>
+            <span class="meta-pill"><span class="dot"></span>Difficulty&nbsp;<span class="stars">${renderStars(b.difficulty)}</span></span>
+            <span class="meta-pill"><span class="dot"></span>${b.weeks} weeks</span>
+            ${b.topics.map(t => `<span class="meta-pill" style="color:var(--gold-light);opacity:0.7">${t}</span>`).join('')}
+          </div>
+        </div>
+        <span class="expand-icon">▾</span>
+      </div>
+      <div class="book-summary">
+        <p>${b.summary}</p>
+        ${b.suggested ? `<p class="book-suggested">✦ Suggested reading: ${b.suggested}</p>` : ''}
+        ${b.note ? `<p style="font-size:0.8rem;color:var(--gold);font-style:italic;margin-top:0.5rem;opacity:0.7">📄 ${b.note}</p>` : ''}
+        ${b.hollis ? `<a class="hollis-link" href="${b.hollis}" target="_blank" onclick="event.stopPropagation()">🔗 HOLLIS / Archive link</a>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleExpand(card) {
+  card.classList.toggle('expanded');
+}
+
+// COUNTDOWN
+function updateCountdown() {
+  // Next meeting: March 17, 2026 at 17:00 Eastern (UTC-4 in March, so UTC-5 actually... March is EDT = UTC-4 in 2026)
+  // March 17, 2026, 5pm ET = March 17, 2026, 21:00 UTC (EDT = UTC-4)
+  const target = new Date('2026-03-17T21:00:00Z');
+  const now = new Date();
+  const diff = target - now;
+
+  if (diff <= 0) {
+    document.getElementById('cd-days').textContent = '0';
+    document.getElementById('cd-hours').textContent = '00';
+    document.getElementById('cd-mins').textContent = '00';
+    document.getElementById('cd-secs').textContent = '00';
+    return;
+  }
+
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+  const secs = Math.floor((diff % 60000) / 1000);
+
+  document.getElementById('cd-days').textContent = days;
+  document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+  document.getElementById('cd-mins').textContent = String(mins).padStart(2,'0');
+  document.getElementById('cd-secs').textContent = String(secs).padStart(2,'0');
+}
+
+// LIVE TIMEZONES
+function updateTimezones() {
+  // Meeting is every other Tuesday at 17:00 ET
+  // Show current times as offsets from ET
+  const meetingET = new Date('2026-03-17T21:00:00Z'); // 5pm ET = 21:00 UTC (EDT)
+
+  function fmt(d) {
+    const h = d.getUTCHours();
+    const m = d.getUTCMinutes();
+    const ampm = h >= 12 ? 'PM' : 'AM';
+    const h12 = ((h % 12) || 12);
+    return `${h12}:${String(m).padStart(2,'0')} ${ampm}`;
+  }
+
+  const offsets = {
+    'tz-et': 0, // EDT UTC-4 → 21 UTC
+    'tz-ct': -1, // CDT UTC-5 → 4pm
+    'tz-pt': -3, // PDT UTC-7 → 2pm
+    'tz-uk': 1,  // BST UTC+1 → 10pm
+    'tz-eu': 2,  // CEST UTC+2 → 11pm
+    'tz-in': 5.5, // IST UTC+5:30
+    'tz-jp': 9,  // JST UTC+9
+    'tz-au': 11  // AEDT UTC+11
+  };
+
+  for (const [id, offset] of Object.entries(offsets)) {
+    const d = new Date(meetingET.getTime() + offset * 3600000);
+    const display = fmt(d);
+    // Add +1 day indicator if needed
+    const dayDiff = d.getUTCDate() - meetingET.getUTCDate();
+    const el = document.getElementById(id);
+    if (el) {
+      el.textContent = display + (dayDiff !== 0 ? (dayDiff > 0 ? ' +1' : ' -1') : '');
+    }
+  }
+}
+
+renderBooks();
+updateCountdown();
+updateTimezones();
+setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
